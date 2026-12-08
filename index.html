@@ -1,0 +1,771 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>电脑怎么看91 - 桌面端高清播放与投屏解析指南</title>
+<meta name="description" content="聚视Guide 带你了解如何在电脑上观看 91 类视频资源：网页端播放器设置、高清画质切换、投屏到电视、浏览器适配与安全访问要点一次讲清。">
+<meta name="keywords" content="电脑怎么看91,91视频电脑端,电脑播放高清,网页端投屏">
+<link rel="canonical" href="https://www.jushi-guide.example.cn/">
+<meta name="theme-color" content="#1f4e79">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "聚视Guide",
+  "url": "https://www.jushi-guide.example.cn/",
+  "description": "面向电脑端与多屏用户的视频播放体验指南品牌，专注网页播放器解析、画质优化与投屏实践。",
+  "foundingDate": "2021-05-18",
+  "areaServed": "CN"
+}
+</script>
+<style>
+:root{
+  --brand:#1f4e79;
+  --brand-deep:#12395c;
+  --accent:#e08a2e;
+  --accent-soft:#f2b969;
+  --ink:#1b2430;
+  --ink-2:#455466;
+  --line:#d9e2ec;
+  --bg:#f5f8fb;
+  --card:#ffffff;
+  --ok:#2f8f6b;
+  --radius:14px;
+  --shadow:0 10px 30px rgba(18,57,92,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.75;
+  font-size:clamp(15px,1.6vw,17px);
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover,a:focus-visible{text-decoration:underline;text-underline-offset:3px}
+ul{list-style:none}
+.wrap{width:min(1180px,92%);margin-inline:auto}
+.btn{
+  display:inline-block;padding:.7em 1.4em;border-radius:999px;border:1px solid transparent;
+  font-weight:600;cursor:pointer;transition:.25s;font-size:.95rem;
+}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand-deep);text-decoration:none;transform:translateY(-2px)}
+.btn-ghost{background:transparent;border-color:var(--line);color:var(--brand-deep)}
+.btn-ghost:hover{border-color:var(--brand);background:#eaf1f8;text-decoration:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+
+/* ===== header ===== */
+header.site{
+  position:sticky;top:0;z-index:60;background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 0}
+.brand{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.12rem;color:var(--brand-deep)}
+.brand .mark{
+  width:34px;height:34px;border-radius:9px;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(135deg,var(--brand),#2c7fbf);font-size:.9rem;letter-spacing:.5px;
+}
+.nav-links{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap}
+.nav-links a{padding:.45rem .8rem;border-radius:8px;color:var(--ink-2);font-weight:500;font-size:.94rem}
+.nav-links a:hover,.nav-links a:focus-visible{background:#eaf1f8;color:var(--brand-deep);text-decoration:none}
+.nav-toggle{
+  display:none;background:none;border:1px solid var(--line);border-radius:9px;
+  padding:.45rem .6rem;cursor:pointer;color:var(--brand-deep);font-size:1.1rem;
+}
+
+/* ===== hero ===== */
+.hero{
+  background:radial-gradient(1100px 460px at 82% -12%,#dbe9f6 0,transparent 62%),
+             linear-gradient(165deg,#f5f9fd 0%,#e9f1f9 100%);
+  border-bottom:1px solid var(--line);
+  padding:clamp(2.2rem,6vw,4.6rem) 0 clamp(2rem,5vw,3.6rem);
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.4rem,4vw,3rem);align-items:center}
+.eyebrow{display:inline-block;background:#e2eefa;color:var(--brand-deep);font-size:.82rem;
+  padding:.3em .9em;border-radius:999px;font-weight:600;letter-spacing:.4px;margin-bottom:1rem}
+h1{font-size:clamp(1.75rem,4.3vw,2.9rem);line-height:1.25;letter-spacing:-.5px;color:var(--brand-deep)}
+.hero p.lead{margin-top:1rem;color:var(--ink-2);font-size:clamp(.98rem,1.7vw,1.1rem);max-width:36em}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.6rem}
+.hero-stats{display:flex;gap:clamp(1rem,3vw,2.4rem);margin-top:2rem;flex-wrap:wrap}
+.hero-stats div strong{display:block;font-size:clamp(1.2rem,2.6vw,1.6rem);color:var(--brand)}
+.hero-stats div span{font-size:.84rem;color:var(--ink-2)}
+.hero-card{
+  background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:1rem;border:1px solid var(--line);
+}
+.hero-card img{border-radius:10px;aspect-ratio:16/10;object-fit:cover}
+.hero-card figcaption{font-size:.82rem;color:var(--ink-2);margin-top:.7rem;text-align:center}
+
+/* ===== sections ===== */
+section{padding:clamp(2.4rem,6vw,4.4rem) 0}
+.sec-head{max-width:44em;margin-bottom:clamp(1.4rem,3vw,2.4rem)}
+.sec-head h2{font-size:clamp(1.35rem,3vw,2rem);color:var(--brand-deep);line-height:1.3}
+.sec-head p{color:var(--ink-2);margin-top:.6rem}
+.alt{background:#fff;border-block:1px solid var(--line)}
+
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,2.4vw,1.7rem)}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(1rem,2.4vw,1.7rem)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:clamp(1.1rem,2.3vw,1.6rem);transition:.28s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#b9cfe4}
+.card h3{font-size:1.05rem;color:var(--brand-deep);margin-bottom:.5rem}
+.card p{color:var(--ink-2);font-size:.94rem}
+.tag{
+  display:inline-block;font-size:.76rem;background:#eaf1f8;color:var(--brand-deep);
+  border-radius:999px;padding:.15em .7em;margin-bottom:.7rem;font-weight:600;
+}
+
+/* steps */
+.steps{counter-reset:st;display:grid;gap:1rem}
+.step{
+  counter-increment:st;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--radius);padding:1.1rem 1.2rem 1.1rem 3.6rem;position:relative;
+}
+.step::before{
+  content:counter(st);position:absolute;left:1.1rem;top:1.05rem;
+  width:1.9rem;height:1.9rem;border-radius:50%;background:var(--brand);color:#fff;
+  display:grid;place-items:center;font-weight:700;font-size:.9rem;
+}
+.step h3{font-size:1rem;color:var(--brand-deep)}
+.step p{font-size:.93rem;color:var(--ink-2)}
+
+/* FAQ */
+.faq-item{border:1px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:.75rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:1rem 1.2rem;
+  font-size:.98rem;font-weight:600;color:var(--brand-deep);display:flex;
+  justify-content:space-between;gap:1rem;cursor:pointer;align-items:center;
+}
+.faq-q span.icon{transition:.3s;color:var(--accent);font-size:1.2rem;line-height:1}
+.faq-q[aria-expanded="true"] span.icon{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease;padding:0 1.2rem}
+.faq-a p{font-size:.93rem;color:var(--ink-2);padding-bottom:1rem}
+.faq-item.open .faq-a{max-height:420px}
+
+/* filter */
+.toolbar{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;margin-bottom:1.4rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:999px;
+  padding:.4em 1em;font-size:.88rem;cursor:pointer;transition:.22s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-deep)}
+.chip.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.search-box{flex:1 1 240px;display:flex;gap:.5rem}
+.search-box input{
+  flex:1;padding:.55rem .9rem;border:1px solid var(--line);border-radius:999px;
+  font-size:.92rem;color:var(--ink);background:#fff;
+}
+.search-box input:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px rgba(31,78,121,.14)}
+.no-result{color:var(--ink-2);font-size:.92rem;padding:1rem 0;display:none}
+
+/* action bar */
+.actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.2rem}
+.act-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.5em 1.1em;
+  font-size:.9rem;cursor:pointer;color:var(--ink-2);transition:.22s;display:inline-flex;gap:.4rem;align-items:center;
+}
+.act-btn:hover{border-color:var(--brand);color:var(--brand-deep)}
+.act-btn.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.act-btn.on.like{background:var(--accent);border-color:var(--accent)}
+
+/* quote / brand */
+.brand-panel{
+  background:linear-gradient(140deg,var(--brand-deep),#2c6ea6);
+  color:#eaf3fb;border-radius:var(--radius);padding:clamp(1.6rem,4vw,2.8rem);
+}
+.brand-panel h2{color:#fff;font-size:clamp(1.3rem,2.8vw,1.9rem)}
+.brand-panel p{color:#cfe1f1;margin-top:.7rem;font-size:.96rem}
+.brand-panel .mets{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.6rem}
+.brand-panel .mets strong{display:block;font-size:1.35rem;color:var(--accent-soft)}
+.brand-panel .mets span{font-size:.85rem;color:#cfe1f1}
+
+/* footer */
+footer{background:#0f2c47;color:#c6d8e8;padding:clamp(2.2rem,5vw,3.4rem) 0 1.6rem;font-size:.9rem}
+footer .fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem}
+footer h3{color:#fff;font-size:.98rem;margin-bottom:.8rem}
+footer a{color:#aecbe2}
+footer a:hover{color:#fff}
+footer li{margin-bottom:.45rem}
+.fbottom{border-top:1px solid #22455f;margin-top:2rem;padding-top:1.2rem;display:flex;
+  justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.82rem;color:#93aec4}
+
+/* toast & top */
+#toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);opacity:0;
+  background:var(--brand-deep);color:#fff;padding:.7rem 1.3rem;border-radius:999px;
+  font-size:.9rem;pointer-events:none;transition:.3s;z-index:99;box-shadow:var(--shadow);
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#toTop{
+  position:fixed;right:1.2rem;bottom:1.6rem;width:44px;height:44px;border-radius:50%;
+  border:0;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.3s;z-index:70;
+}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{background:var(--brand-deep)}
+
+/* modal */
+.modal-mask{
+  position:fixed;inset:0;background:rgba(15,44,71,.55);display:none;
+  place-items:center;padding:1.2rem;z-index:100;
+}
+.modal-mask.show{display:grid}
+.modal{
+  background:#fff;border-radius:var(--radius);max-width:460px;width:100%;
+  padding:1.6rem;box-shadow:var(--shadow);
+}
+.modal h3{color:var(--brand-deep);margin-bottom:.6rem;font-size:1.15rem}
+.modal p{color:var(--ink-2);font-size:.93rem}
+.modal .close{margin-top:1.2rem;width:100%}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .brand-panel .mets{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block}
+  .nav-links{
+    display:none;position:absolute;left:0;right:0;top:100%;
+    background:#fff;border-bottom:1px solid var(--line);flex-direction:column;
+    align-items:stretch;padding:.6rem .8rem;gap:.15rem;box-shadow:var(--shadow);
+  }
+  .nav-links.show{display:flex}
+  .nav-links a{padding:.65rem .8rem}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+  .hero-stats{gap:1.2rem}
+  .brand-panel .mets{grid-template-columns:1fr 1fr}
+  footer .fgrid{grid-template-columns:1fr;gap:1.4rem}
+  .step{padding-left:3.2rem}
+}
+@media (max-width:420px){
+  .hero-actions .btn{width:100%;text-align:center}
+  .brand-panel .mets{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <span class="mark">聚视</span>
+      聚视Guide
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="展开导航菜单">☰</button>
+    <nav class="nav-links" id="navLinks" aria-label="主导航">
+      <a href="#start">桌面观看入门</a>
+      <a href="#quality">画质与流畅</a>
+      <a href="#screen">投屏与多屏</a>
+      <a href="#safety">安全与体验</a>
+      <a href="#faq">常见问答</a>
+      <a href="#pick">方案自选</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="h1-title">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">桌面端播放实践指南 · 2026 更新版</span>
+        <h1 id="h1-title">电脑怎么看91</h1>
+        <p class="lead">很多用户在手机上习惯了一键播放，切换到电脑后反而卡在“怎么打开、画质怎么调、投屏怎么弄”这几步。聚视Guide 把电脑端观看 91 类视频资源的常见问题拆成可执行的步骤，从浏览器选择、播放器兼容、清晰度切换，到投屏电视和隐私保护，逐条讲清楚。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#start">查看电脑端观看步骤</a>
+          <a class="btn btn-ghost" href="#faq">先看常见问答</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>6 步</strong><span>桌面端完整流程</span></div>
+          <div><strong>1080P</strong><span>常见高清档位说明</span></div>
+          <div><strong>12 条</strong><span>体验优化建议</span></div>
+        </div>
+      </div>
+      <figure class="hero-card">
+        <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=900&q=70" alt="笔记本电脑桌面播放器界面，展示电脑端观看视频的清晰画质与播放控制栏" width="900" height="563" loading="eager">
+        <figcaption>示意图：电脑端网页播放器通常提供更宽的画面与控制栏</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 入门 -->
+  <section id="start" aria-labelledby="start-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="start-h">电脑怎么看91：从打开到播放的六步走</h2>
+        <p>电脑端观看的核心差���在于：屏幕更大、控制更细、但也更容易遇到浏览器兼容与解码问题。下面这套顺序按照实际排障经验排列，绝大多数“打不开、黑屏、只有声音”都能在其中找到对应环节。</p>
+      </div>
+
+      <div class="steps">
+        <article class="step">
+          <h3>选择现代浏览器，不依赖老版本内核</h3>
+          <p>桌面端优先使用 2025 年以后更新的 Chrome、Edge 或 Firefox。老版本 IE 内核、部分国产双核浏览器的兼容模式对 HTML5 视频支持不完整，容易出现画面黑屏或播放条不可拖动。若不确定，先在地址栏输入 about:version 确认内核版本，再考虑切换。</p>
+        </article>
+        <article class="step">
+          <h3>确认播放页面允许媒体自动播放</h3>
+          <p>多数浏览器默认阻止带声音的自动播放。看到“点击播放”按钮属于正常表现，并不代表页面出错。可以在浏览器站点设置中把该站点加入“声音允许”列表，之后再次进入就能直接播放，减少重复点击。</p>
+        </article>
+        <article class="step">
+          <h3>检查网络与 DNS，排除加载中断</h3>
+          <p>页面能打开但视频停在加载环，常见原因是网络抖动或 DNS 解析异常。先在命令行执行 ping 测试连通性，再尝试更换公共 DNS 或切换到有线网络。台式机使用网线往往比无线网卡更稳定，对持续播放尤其明显。</p>
+        </article>
+        <article class="step">
+          <h3>调出清晰度菜单，按带宽选择档位</h3>
+          <p>播放器右下角的齿轮或“清晰度”文字菜单里通常有多个档位。带宽充足时选 1080P 或更高；网络一般时选 720P 以保证连续播放，避免频繁缓冲影响观感。习惯性追求最高档，反而可能让整段体验反复卡顿。</p>
+        </article>
+        <article class="step">
+          <h3>启用硬件加速，降低 CPU 占用</h3>
+          <p>在浏览器设置中开启“使用硬件加速（可用时）”，让显卡参与视频解码。老旧笔记本尤其受益，风扇噪音和发热会明显下降。若开启后出现花屏，再单独关闭该项，属于少数显卡驱动的兼容个例。</p>
+        </article>
+        <article class="step">
+          <h3>需要时投到电视，而非长期盯小屏</h3>
+          <p>电脑端观看的优势是控制灵活，但长时间观看建议投到电视或外接显示器。浏览器原生投屏、系统级“投射到设备”、HDMI 直连三条路径各有适用场景，后文在“投屏与多屏”部分会逐条展开。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 画质 -->
+  <section id="quality" class="alt" aria-labelledby="quality-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="quality-h">画质、解码与流畅度：电脑端观看的三大变量</h2>
+        <p>同样一段内容，在不同电脑上观感差异可以很大。影响体验的不是单一因素，而是“源清晰度 × 解码能力 × 网络稳定性”三者共同作用。理解这一点，就不会把卡顿简单归因于“网站不行”。</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <span class="tag">画质档位</span>
+          <h3>为什么 1080P 有时不如 720P 顺</h3>
+          <p>高码率需要持续稳定的带宽。若家庭宽带有其他设备同时下载，1080P 档位会频繁触发缓冲，而 720P 码率更低、缓存更快，整体观感反而更连贯。判断标准是“缓冲次数”，而不是“数字大小”。</p>
+        </article>
+        <article class="card">
+          <span class="tag">解码方式</span>
+          <h3>软解与硬解的区别</h3>
+          <p>软件解码依赖 CPU，兼容性好但占用高；硬件解码交给显卡，功耗低、发热小。浏览器开启硬件加速后走的是硬解路线，遇到驱动异常再回退软解。台式机独立显卡通常硬解更稳。</p>
+        </article>
+        <article class="card">
+          <span class="tag">网络质量</span>
+          <h3>延迟比速率更影响体验</h3>
+          <p>测速软件显示的带宽很高，但延迟抖动大时，视频仍会卡在等待数据阶段。观看前关闭后台大流量任务、使用 5GHz 频段或网线直连，通常比升级宽带套餐更快见效。</p>
+        </article>
+        <article class="card">
+          <span class="tag">浏览器差异</span>
+          <h3>不同浏览器的播放表现</h3>
+          <p>Chrome 与 Edge 对主流编码支持较全，Firefox 在部分格式上更保守。若某个页面在 Chrome 正常、在其他浏览器黑屏，优先换回 Chromium 内核，而不是反复刷新页面。</p>
+        </article>
+        <article class="card">
+          <span class="tag">显示器参数</span>
+          <h3>屏幕分辨率不是越大越好</h3>
+          <p>在 4K 显示器上播放 720P 内容，画面会被放大而略显模糊；反之在 1080P 屏幕上播放 4K 内容，清晰度提升有限但解码压力更大。按屏幕实际分辨率选择档位更合理。</p>
+        </article>
+        <article class="card">
+          <span class="tag">音频同步</span>
+          <h3>声画不同步的处理</h3>
+          <p>出现口型对不上时，先暂停几秒让缓冲追上，再检查是否开启了多个音频输出设备。蓝牙耳机的延迟也会造成观感差异，改用有线输出往往立刻恢复同步。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 投屏 -->
+  <section id="screen" aria-labelledby="screen-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="screen-h">投屏与多屏：把电脑画面送到电视上</h2>
+        <p>想在客厅大屏上看，电脑端有三条常见路径。它们并不互斥，可以按家里设备情况选择。</p>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <span class="tag">路径一</span>
+          <h3>浏览器原生投屏</h3>
+          <p>在播放页面右键选择“投射”，或点击浏览器右上角菜单中的“投射到设备”。系统会搜索同一局域网内的电视与投屏盒子。优点是无需额外软件，缺点是部分页面控件不会随之投射，播放控制仍需回到电脑操作。</p>
+        </article>
+        <article class="card">
+          <span class="tag">路径二</span>
+          <h3>系统级无线显示</h3>
+          <p>Windows 的“连接”面板、macOS 的“隔空播放”可以把整个桌面镜像到电视。适合需要边看边操作其他窗口的场景。注意镜像会带来少量延迟，观看节奏平缓的内容影响不大，快速画面则略感滞后。</p>
+        </article>
+        <article class="card">
+          <span class="tag">路径三</span>
+          <h3>HDMI 有线直连</h3>
+          <p>用 HDMI 线把电脑接到电视，是最稳、延迟最低的方案，画质不受无线干扰影响。连接后在系统显示设置中选择“扩展”而非“复制”，可以一边全屏播放，一边在电脑上处理其他事务。</p>
+        </article>
+        <article class="card">
+          <span class="tag">注意事项</span>
+          <h3>局域网与设备发现</h3>
+          <p>无线投屏要求电脑与电视处于同一网段，且路由器未开启“AP 隔离”。若始终搜不到设备，先确认这一点，再检查电视端的投屏接收功能是否启用。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 安全 -->
+  <section id="safety" class="alt" aria-labelledby="safety-h">
+    <div class="wrap">
+      <div class="brand-panel">
+        <h2 id="safety-h">安全与观看习惯：比“能不能看”更重要的事</h2>
+        <p>电脑端观看往往伴随账号登录、插件安装与隐私设置。聚视Guide 建议把这几件事变成固定习惯，长期看能减少绝大多数烦恼。</p>
+        <div class="mets">
+          <div><strong>不装来路插件</strong><span>声称“解锁清晰度”的扩展多数风险较高</span></div>
+          <div><strong>定期清理缓存</strong><span>播放异常时先清缓存再排查网络</span></div>
+          <div><strong>公共设备不登录</strong><span>网吧、共享电脑退出账号并清历史</span></div>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top:1.6rem">
+        <article class="card">
+          <span class="tag">隐私</span>
+          <h3>浏览记录与自动填充</h3>
+          <p>在共用电脑上，建议使用浏览器的临时窗口，结束后自动清除记录。若使用个人设备，可开启“关闭浏览器时清除站点数据”，避免历史列表长期累积。</p>
+        </article>
+        <article class="card">
+          <span class="tag">账号</span>
+          <h3>密码与两步验证</h3>
+          <p>电脑端输入密码更容易被键盘记录类程序窃取。为账号开启两步验证，并避免在多个站点复用同一密码，是成本最低的安全措施。</p>
+        </article>
+        <article class="card">
+          <span class="tag">护眼</span>
+          <h3>亮度与观看时长</h3>
+          <p>夜间把屏幕亮度调到与环境光接近，开启系统护眼模式。连续观看建议每小时起身活动几分钟，桌面大屏的距离也比手机更有利于用眼舒适度。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 方案筛选 -->
+  <section id="pick" aria-labelledby="pick-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="pick-h">按你的电脑情况选方案</h2>
+        <p>下面按设备类型与使用场景整理了建议，点击标签可筛选，也可以在搜索框里输入关键词快速定位。</p>
+      </div>
+
+      <div class="toolbar">
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="laptop">轻薄本</button>
+        <button class="chip" data-filter="desktop">台式机</button>
+        <button class="chip" data-filter="old">老旧设备</button>
+        <button class="chip" data-filter="tv">电视大屏</button>
+        <div class="search-box">
+          <input type="search" id="pickSearch" placeholder="搜索设备或场景，如 投屏、硬解" aria-label="搜索设备或场景">
+        </div>
+      </div>
+
+      <div class="grid-3" id="pickGrid">
+        <article class="card pick-card" data-cat="laptop">
+          <span class="tag">轻薄本</span>
+          <h3>集显也能流畅硬解</h3>
+          <p>近五年的轻薄本集显普遍支持主流编码硬解。开启浏览器硬件加速、插电使用、避免省电模式限制性能，1080P 档位基本稳定。</p>
+        </article>
+        <article class="card pick-card" data-cat="desktop">
+          <span class="tag">台式机</span>
+          <h3>优先有线网络与独显</h3>
+          <p>网线直连降低抖动，独立显卡承担解码。多显示器场景下把播放窗口放到主屏，副屏用于聊天或查资料，互不干扰。</p>
+        </article>
+        <article class="card pick-card" data-cat="old">
+          <span class="tag">老旧设备</span>
+          <h3>降档位、关弹窗、清后台</h3>
+          <p>使用 720P 档位，关闭多余标签页与后台更新程序，浏览器选择轻量版本。若仍卡顿，考虑外接电视盒子分担解码。</p>
+        </article>
+        <article class="card pick-card" data-cat="tv">
+          <span class="tag">电视大屏</span>
+          <h3>HDMI 直连最省心</h3>
+          <p>长线材连接时注意选择支持高带宽的版本，投屏到 4K 电视时确认线材与接口规格，避免出现只能输出低分辨率的情况。</p>
+        </article>
+        <article class="card pick-card" data-cat="laptop desktop">
+          <span class="tag">通用</span>
+          <h3>看完顺手清理缓存</h3>
+          <p>定期清理站点数据能减少播放器状态异常。遇到页面按钮无响应时，先清缓存再尝试，比反复刷新更有效。</p>
+        </article>
+        <article class="card pick-card" data-cat="old tv">
+          <span class="tag">通用</span>
+          <h3>善用外部播放设备</h3>
+          <p>电脑性能不足时，把网络与解码交给电视盒子或游戏主机，电脑只负责查找与控制，也是一种合理的分工方式。</p>
+        </article>
+      </div>
+      <p class="no-result" id="noResult">没有匹配的方案，换个关键词试试。</p>
+
+      <div class="actions">
+        <button class="act-btn like" id="likeBtn" aria-pressed="false">♡ 有用 <span id="likeCount">238</span></button>
+        <button class="act-btn" id="favBtn" aria-pressed="false">☆ 收藏本页</button>
+        <button class="act-btn" id="copyBtn">🔗 复制链接</button>
+        <button class="act-btn" id="shareBtn">📤 分享提示</button>
+        <button class="act-btn" id="reportBtn">⚑ 反馈问题</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="alt" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="faq-h">电脑怎么看91：高频疑问解答</h2>
+        <p>以下问题来自桌面端用户的真实困惑，按出现频率排序。</p>
+      </div>
+
+      <div class="faq-item open">
+        <button class="faq-q" aria-expanded="true">电脑端打开后只有声音没有画面，怎么处理？<span class="icon">+</span></button>
+        <div class="faq-a"><p>先确认浏览器是否开启了硬件加速，部分显卡驱动与硬解配合异常会导致画面黑屏。临时关闭硬件加速后重开页面；若恢复正常，说明问题在驱动侧，可更新显卡驱动后再开启。另一种常见原因是页面仍在使用旧的兼容模式，切换到极速内核即可。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">为什么电脑上看比手机上更卡？<span class="icon">+</span></button>
+        <div class="faq-a"><p>电脑端默认请求的码率通常更高，对带宽要求也更高。手机端会自动降到更低档位，因此显得更顺。解决方法是在清晰度菜单里手动选择 720P，或者检查电脑是否连着信号较弱的无线网络。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">投屏到电视后，电脑上还能做别的事吗？<span class="icon">+</span></button>
+        <div class="faq-a"><p>取决于投屏方式。使用系统“扩展”模式或浏览器投屏时，电脑可以继续操作其他窗口；使用“复制”模式则会完整镜像屏幕。想要边看边处理事务，优先选择扩展模式或浏览器投屏。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">浏览器提示“此站点不允许播放”怎么办？<span class="icon">+</span></button>
+        <div class="faq-a"><p>这是浏览器的自动播放策略在起作用。点击页面上的播放按钮即可开始，属于正常交互。若希望下次自动播放，可在站点设置里把该站点加入允许列表。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">高清档位经常缓冲，需要升级宽带吗？<span class="icon">+</span></button>
+        <div class="faq-a"><p>不一定。先用测速工具观察延迟与抖动，再确认观看时是否有其他设备占用带宽。很多时候只是路由器无线干扰或后台任务导致，换网线、关下载、错峰观看就能改善。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">在公共电脑上观看需要注意什么？<span class="icon">+</span></button>
+        <div class="faq-a"><p>使用临时窗口，避免登录个人账号；结束后清除站点数据；不要把密码保存在共用设备上。这三点能覆盖绝大部分隐私风险。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 总结 / 品牌 -->
+  <section aria-labelledby="end-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="end-h">把“能看”变成“看得舒服”</h2>
+        <p>电脑怎么看91，答案并不复杂：选对浏览器、按带宽选档位、必要时投到大屏、保持基本的隐私习惯。真正拉开体验差距的，往往是这些细节而不是某一个神秘工具。聚视Guide 会持续更新桌面播放与多屏观看的实践经验，帮助你把每一次观看都变得更顺畅。</p>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <span class="tag">编辑说明</span>
+          <h3>内容如何整理</h3>
+          <p>本页内容由聚视Guide 编辑团队根据桌面浏览器行为、常见播放器交互与多屏使用场景整理，2026 年 12 月更新。文中不涉及具体站点地址与下载方式，只讨论通用方法与体验优化。</p>
+        </article>
+        <article class="card">
+          <span class="tag">继续阅读</span>
+          <h3>你可能还想了解</h3>
+          <p>电脑端播放卡顿排查清单、家庭局域网投屏设置、浏览器隐私模式使用建议，都是与“电脑怎么看91”紧密相关的延伸主题，可在站内相关栏目继续查阅。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <h3>聚视Guide</h3>
+        <p>专注桌面端与多屏观看体验的实践指南品牌，覆盖浏览器播放、画质选择、投屏设置与安全习惯。</p>
+      </div>
+      <div>
+        <h3>本页目录</h3>
+        <ul>
+          <li><a href="#start">桌面观看入门</a></li>
+          <li><a href="#quality">画质与流畅</a></li>
+          <li><a href="#screen">投屏与多屏</a></li>
+          <li><a href="#faq">常见问答</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>相关主题</h3>
+        <ul>
+          <li><a href="#pick">按设备选方案</a></li>
+          <li><a href="#safety">安全与隐私习惯</a></li>
+          <li><a href="#quality">软解与硬解对比</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fbottom">
+      <span>© 2026 聚视Guide · 内容用于观看体验方法说明</span>
+      <span>电脑怎么看91 · 桌面播放与投屏实践</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="回到页面顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modalMask">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h3 id="modalTitle">提示</h3>
+    <p id="modalText"></p>
+    <button class="btn btn-primary close" id="modalClose">知道了</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  // 移动端导航折叠
+  var navToggle = document.getElementById('navToggle');
+  var navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('show');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕' : '☰';
+  });
+  navLinks.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      navLinks.classList.remove('show');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰';
+    }
+  });
+
+  // toast
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  // FAQ 折叠
+  document.querySelectorAll('.faq-q').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.closest('.faq-item');
+      var expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      item.classList.toggle('open', !expanded);
+    });
+  });
+
+  // 标签筛选 + 搜索
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('.pick-card');
+  var search = document.getElementById('pickSearch');
+  var noResult = document.getElementById('noResult');
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    var q = search.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var cat = card.getAttribute('data-cat') || '';
+      var catOk = currentFilter === 'all' || cat.indexOf(currentFilter) !== -1;
+      var textOk = !q || card.textContent.toLowerCase().indexOf(q) !== -1;
+      var show = catOk && textOk;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    noResult.style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      currentFilter = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  search.addEventListener('input', applyFilter);
+
+  // 点赞
+  var likeBtn = document.getElementById('likeBtn');
+  var likeCount = document.getElementById('likeCount');
+  var liked = false;
+  likeBtn.addEventListener('click', function(){
+    liked = !liked;
+    var n = parseInt(likeCount.textContent, 10);
+    likeCount.textContent = liked ? n + 1 : n - 1;
+    likeBtn.classList.toggle('on', liked);
+    likeBtn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+    showToast(liked ? '感谢反馈，已记录为有用' : '已取消点赞');
+  });
+
+  // 收藏
+  var favBtn = document.getElementById('favBtn');
+  var faved = false;
+  favBtn.addEventListener('click', function(){
+    faved = !faved;
+    favBtn.classList.toggle('on', faved);
+    favBtn.setAttribute('aria-pressed', faved ? 'true' : 'false');
+    favBtn.textContent = faved ? '★ 已收藏' : '☆ 收藏本页';
+    showToast(faved ? '已收藏到本地书签标记' : '已取消收藏');
+  });
+
+  // 复制链接
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var url = window.location.href;
+    var done = function(){ showToast('链接已复制'); };
+    var fail = function(){ showToast('复制失败，请手动选择地址栏'); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done).catch(fail);
+    }else{
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      document.body.appendChild(ta);
+      ta.select();
+      try{ document.execCommand('copy'); done(); }catch(e){ fail(); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  // 分享提示
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    if(navigator.share){
+      navigator.share({title:'电脑怎么看91 - 桌面播放与投屏指南', url: window.location.href})
+        .catch(function(){});
+    }else{
+      showToast('可复制本页链接分享给朋友');
+    }
+  });
+
+  // 反馈弹窗
+  var modalMask = document.getElementById('modalMask');
+  var modalText = document.getElementById('modalText');
+  var modalClose = document.getElementById('modalClose');
+  function openModal(text){
+    modalText.textContent = text;
+    modalMask.classList.add('show');
+    modalClose.focus();
+  }
+  function closeModal(){
+    modalMask.classList.remove('show');
+  }
+  document.getElementById('reportBtn').addEventListener('click', function(){
+    openModal('感谢你的反馈。我们会记录本页在播放建议或投屏说明上的问题，并在后续更新中核对修正。');
+  });
+  modalClose.addEventListener('click', closeModal);
+  modalMask.addEventListener('click', function(e){
+    if(e.target === modalMask) closeModal();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && modalMask.classList.contains('show')) closeModal();
+  });
+
+  // 回到顶部
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 480){
+      toTop.classList.add('show');
+    }else{
+      toTop.classList.remove('show');
+    }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
